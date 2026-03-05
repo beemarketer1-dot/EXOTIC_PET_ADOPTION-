@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Pet Adoption</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo-area">
+            <div class="logo-icon">
+                <i class="fa-solid fa-shield-cat"></i>
+            </div>
+            <h2>Admin Panel</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="index.html" target="_blank"><i class="fa-solid fa-external-link-alt"></i> View Form</a>
+        </nav>
+        <div class="sidebar-footer">
+            <p>Pet Adoption v1.0</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="header-title">
+                <h1>Overview</h1>
+                <p>Welcome to your Pet Adoption Form data dashboard</p>
+            </div>
+            <div class="header-actions">
+                <button id="refreshBtn" class="action-btn secondary">
+                    <i class="fa-solid fa-rotate-right"></i> Refresh Data
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Row -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Total Applications</h3>
+                    <h2 id="totalCount">0</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Kerala Forms</h3>
+                    <h2 id="keralaCount">0</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-earth-americas"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Other States</h3>
+                    <h2 id="otherStateCount">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Row -->
+        <div class="controls-panel">
+            <div class="panel-left">
+                <h3 class="panel-title">Data Actions</h3>
+            </div>
+            <div class="panel-right">
+                <button id="downloadKeralaCSVBtn" class="action-btn green-btn">
+                    <i class="fa-solid fa-file-csv"></i> Kerala CSV
+                </button>
+                <div
+                    style="display: flex; gap: 0.5rem; align-items: stretch; background: rgba(0,0,0,0.2); border: 1px solid var(--purple); border-radius: 8px; padding: 2px;">
+                    <input type="text" id="vcfParamInput" placeholder="Param (e.g. Pet)"
+                        style="background: transparent; border: none; color: white; padding: 0 0.75rem; width: 130px; outline: none; font-size: 0.9rem;"
+                        title="Optional Prefix for VCF Names">
+                    <button id="downloadKeralaVCFBtn" class="action-btn purple-btn" style="border: none; margin: 0;">
+                        <i class="fa-solid fa-address-book"></i> Kerala VCF
+                    </button>
+                </div>
+                <button id="clearDataBtn" class="action-btn danger-btn">
+                    <i class="fa-solid fa-trash-can"></i> Clear All Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <h3>Latest Submissions</h3>
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search forms...">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Place</th>
+                            <th>Contact</th>
+                            <th>State</th>
+                            <th>Interested Pets</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr>
+                            <td colspan="6" class="text-center loading-cell">
+                                <div class="spinner"></div>
+                                <p>Loading data from Google Sheets...</p>
+                            </td>
+                        </tr>
+                        <!-- Data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification system -->
+    <div id="notification" class="notification hidden">
+        <i class="fa-solid fa-circle-check notify-icon"></i>
+        <span id="notify-msg">Notification message</span>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-icon warning">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3>Clear All Data?</h3>
+            <p>This will permanently delete all submissions from your Google Sheet. This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancelClearBtn" class="modal-btn secondary">Cancel</button>
+                <button id="confirmClearBtn" class="modal-btn danger">Yes, delete everything</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

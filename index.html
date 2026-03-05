@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption Application</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-paw"></i>
+            </div>
+            <h1>Pet Adoption Form</h1>
+            <p>Find your new best friend today. Fill out the form below and we'll get in touch!</p>
+        </header>
+
+        <form id="adoptionForm" class="adoption-form">
+
+            <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-user input-icon"></i>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="place">Place <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-location-dot input-icon"></i>
+                    <input type="text" id="place" name="place" placeholder="City, District" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact Number <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-phone input-icon"></i>
+                    <input type="tel" id="contact" name="contact" placeholder="+91 9876543210" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Location Area <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label class="radio-card">
+                        <input type="radio" name="state" value="Kerala" required>
+                        <span class="card-content">
+                            <span class="custom-radio"></span>
+                            Kerala
+                        </span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="state" value="Other State" required>
+                        <span class="card-content">
+                            <span class="custom-radio"></span>
+                            Other State
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Interested Pets <span class="required">*</span> <span>(Select multiple)</span></label>
+                <div class="checkbox-group">
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="pets" value="Cat">
+                        <span class="card-content">
+                            <i class="fa-solid fa-cat pet-icon"></i>
+                            <span class="custom-checkbox"></span>
+                            Cat
+                        </span>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="pets" value="Kitten">
+                        <span class="card-content">
+                            <i class="fa-solid fa-cat pet-icon kitten"></i>
+                            <span class="custom-checkbox"></span>
+                            Kitten
+                        </span>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="pets" value="Dog">
+                        <span class="card-content">
+                            <i class="fa-solid fa-dog pet-icon"></i>
+                            <span class="custom-checkbox"></span>
+                            Dog
+                        </span>
+                    </label>
+                    <label class="checkbox-card">
+                        <input type="checkbox" name="pets" value="Puppy">
+                        <span class="card-content">
+                            <i class="fa-solid fa-dog pet-icon puppy"></i>
+                            <span class="custom-checkbox"></span>
+                            Puppy
+                        </span>
+                    </label>
+                </div>
+                <!-- Hidden input to collect array of pets for Google Sheets -->
+                <input type="hidden" name="interested_pets" id="interested_pets" value="">
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">
+                <span class="btn-text">Submit Application</span>
+                <i class="fa-solid fa-paper-plane btn-icon"></i>
+                <span class="loader hidden"></span>
+            </button>
+
+            <div id="statusMessage" class="status-message hidden">
+                <!-- Success or error message will appear here -->
+            </div>
+        </form>
+
+        <footer class="footer">
+            <p>Follow us on our social media</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/profile.php?id=100094753749632" target="_blank" class="social-icon"
+                    aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/exotic_pet_adoption?igsh=M2cyMjlvMWx6Nmx2" target="_blank"
+                    class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- WhatsApp Success Modal -->
+    <div id="waModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-icon whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h3>Application Received!</h3>
+            <p>Your details have been saved securely. Please chat with our team on WhatsApp to proceed with your
+                adoption.</p>
+            <div class="modal-actions">
+                <button id="waJoinBtn" class="modal-btn success">
+                    <i class="fa-brands fa-whatsapp"></i> Chat with Team
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
